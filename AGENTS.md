@@ -12,3 +12,9 @@ Preserve the existing layout, project filters, and Korean/English switching when
 - Arrange book photography from front cover to interior spreads to details.
 - Include correct intrinsic dimensions, descriptive alt text, and lazy loading for below-the-fold images.
 - Add English descriptions and workMetadata entries so new projects appear in filters and language switching.
+
+## Videos
+
+- Optimize uploaded videos for web playback before publishing. Prefer H.264 MP4 with `yuv420p` and `+faststart` for short photographic or process animations; select GIF only when it is suitable for the content and file size.
+- Preserve the source duration and aspect ratio. Use a WebP poster, intrinsic dimensions, inline playback and native controls. Short silent process loops may autoplay muted; pause them outside the viewport and respect reduced-motion preferences.
+- Keep original uploads untouched. Never add music unless requested.

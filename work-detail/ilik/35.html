@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ILIK — Han Joonseok</title>
+    <link rel="stylesheet" href="../../styles.css?v=20260820-6">
+    <link rel="icon" href="../../icon.ico" type="image/x-icon">
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="../../work.html">Han Joonseok</a></li>
+            <li><a href="../../about.html">About</a></li>
+            <li><a href="../../cv.html">CV</a></li>
+            <li><a href="https://www.instagram.com/han_joonseok/?hl=ko" target="_blank" rel="noopener">SNS</a></li>
+            <li><a href="mailto:joonseokvd@gmail.com">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <main class="work-detail">
+
+        <h1 class="work-title">ILIK</h1>
+        <div class="work-header">
+            <img src="1.webp" alt="ILIK — 손뜨개를 스캔해 인쇄한 표지" class="main-image" width="1600" height="1600" decoding="async" fetchpriority="high">
+            <div class="work-description">
+                <p style="white-space: pre-line">이 책은, 아베 타에코와 한준석이 주거니 받거니 하며 만들어졌습니다. 준석이 어느 날 타에코를 작업실로 초대합니다. 타에코가 그날 만들고 싶은 책이 있다며 로마자로 된 뜨개판 도안을 소개합니다. 준석이 거기에 매료되어 책을 같이 만들자고 합니다. 타에코가 하나의 문장을 전해줍니다. 준석이 그것을 보고, 타에코가 뜨개질하는 장면을 떠올리며 로마자를 히라가나 쓰기의 방식으로 써봅니다. 그것을 서체로 만든 뒤, 도안으로 디자인해서 타에코에게 전해줍니다. 타에코가 손으로 한 땀 한 땀 뜨개질합니다. 준석이 그것을 받아와 스캔한 뒤, 책을 디자인합니다. 타에코가 시를 씁니다. 준석과 타에코가 같이 직접 인쇄를 하고 손으로 제본합니다.
+
+아베 타에코 지음
+한준석 디자인</p>
+            </div>
+        </div>
+        <div class="work-gallery">
+            <video class="half-image" width="1080" height="1080" controls autoplay muted loop playsinline preload="metadata" poster="process-poster.webp" aria-label="ILIK — 글자에서 서체, 뜨개 도안, 손뜨개, 책으로 이어지는 제작 과정">
+                <source src="process.mp4" type="video/mp4">
+                <a href="process.mp4">ILIK 제작 과정 영상</a>
+            </video>
+            <img src="2.webp" alt="ILIK — 횡단보도와 말을 찾는 시가 담긴 내지" class="half-image" width="1600" height="1600" loading="lazy" decoding="async">
+            <img src="3.webp" alt="ILIK — 버스와 알고 있는 말에 관한 내지" class="half-image" width="1600" height="1600" loading="lazy" decoding="async">
+            <img src="4.webp" alt="ILIK — 말의 길이와 계단에 관한 내지" class="half-image" width="1600" height="1600" loading="lazy" decoding="async">
+            <img src="5.webp" alt="ILIK — 부엌과 토마토에 관한 내지" class="half-image" width="1600" height="1600" loading="lazy" decoding="async">
+            <img src="6.webp" alt="ILIK — 끝과 시간에 관한 내지" class="half-image" width="1600" height="1600" loading="lazy" decoding="async">
+            <img src="7.webp" alt="ILIK — 제작 과정과 크레딧이 담긴 뒤표지" class="half-image" width="1600" height="1600" loading="lazy" decoding="async">
+        </div>
+    </main>
+    <footer class="site-footer">© Han Joonseok. All rights reserved.</footer>
+
+
+    <script src="../../language.js?v=20261229-2"></script>
+    <script>
+        const processVideo = document.querySelector('video');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        function syncMotion() {
+            processVideo.autoplay = !reducedMotion.matches;
+            if (reducedMotion.matches) processVideo.pause();
+        }
+        syncMotion();
+        reducedMotion.addEventListener('change', syncMotion);
+        const videoObserver = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) processVideo.pause();
+                else if (!reducedMotion.matches) processVideo.play().catch(() => {});
+            }
+        }, { threshold: 0.25 });
+        videoObserver.observe(processVideo);
+    </script>
+</body>
+</html>
+
