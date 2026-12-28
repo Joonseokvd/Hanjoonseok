@@ -30,6 +30,7 @@
   }));
 
   const details = {
+    "/work-detail/lightning/36.html": {"title": "Lightning in Letters", "body": "Observing lightning as a natural phenomenon, this project brings its principles into typography. As a discharge channel branches irregularly, environmental conditions shape unpredictable paths of light. Inspired by this process, the project reverses the conventional sequence of typesetting—setting a book’s format before arranging its margins and text—and instead derives the format from the chance-driven emergence of letters and lines of text.\n\nI created an interactive website where branching lines of text strike like lightning, then made a book according to the conditions determined by chance during the web experience."},
     "/work-detail/ilik/35.html": {"title": "ILIK", "body": "This book emerged through a back-and-forth exchange between Abe Taeko and Han Joonseok. One day, Joonseok invites Taeko to his studio. Taeko shares a crochet chart made of Roman letters, saying there is a book she wants to make. Fascinated, Joonseok suggests making it together. Taeko gives him a sentence. Imagining her crocheting, Joonseok writes the Roman letters as though writing hiragana. He turns the lettering into a typeface, designs a chart, and sends it to Taeko. Taeko crochets it by hand, stitch by stitch. Joonseok receives the finished piece, scans it, and designs the book. Taeko writes a poem. Together, they print and bind the book by hand.\n\nWritten by Abe Taeko\nDesigned by Han Joonseok"},
     "/work-detail/hausvaters/34.html": {"title": "Die Sorge des Hausvaters", "body": "This book was designed by Han Joonseok using a typeface drawn by Na Junheum. Franz Kafka’s short story Die Sorge des Hausvaters features Odradek, an enigmatic being resembling a spool of thread. Odradek looks like an object that once served a purpose, yet no one can tell what it was made for.\n\nNa Junheum drew the Odradek typeface from components such as bolts and nuts. He removed these functional parts from their original uses and rearranged them according to an unlikely logic to create an alphabet.\n\nHan Joonseok used this typeface to design the original German text of Die Sorge des Hausvaters. Its sentences are filled with unfamiliar letterforms—decipher them if you can."},
     "/work-detail/100/16.html": {
@@ -103,6 +104,7 @@
   };
 
   const workMetadata = {
+    "/work-detail/lightning/36.html": { format: ["publication", "typography", "digital"], approach: ["logic"], year: ["2026"] },
     "/work-detail/ilik/35.html": { format: ["publication", "typography"], approach: ["logic"], year: ["2026"] },
     "/work-detail/hausvaters/34.html": { format: ["publication", "typography"], approach: ["logic"], year: ["2026"] },
     "/work-detail/kki/33.html": { format: ["publication", "typography"], approach: ["logic"], year: ["2026"] },

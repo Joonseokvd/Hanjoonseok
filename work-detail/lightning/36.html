@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>글자로 번개치기 — Han Joonseok</title>
+    <link rel="stylesheet" href="../../styles.css?v=20260820-6">
+    <link rel="icon" href="../../icon.ico" type="image/x-icon">
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="../../work.html">Han Joonseok</a></li>
+            <li><a href="../../about.html">About</a></li>
+            <li><a href="../../cv.html">CV</a></li>
+            <li><a href="https://www.instagram.com/han_joonseok/?hl=ko" target="_blank" rel="noopener">SNS</a></li>
+            <li><a href="mailto:joonseokvd@gmail.com">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <main class="work-detail">
+
+        <h1 class="work-title">글자로 번개치기</h1>
+        <div class="work-header">
+            <video class="main-image" width="1280" height="720" controls autoplay muted loop playsinline preload="metadata" poster="web-demo-poster.webp" aria-label="글자로 번개치기 — 글줄이 번개처럼 갈라지는 인터랙티브 웹 실행 화면">
+                <source src="web-demo.mp4" type="video/mp4">
+                <a href="web-demo.mp4">글자로 번개치기 웹 실행 영상</a>
+            </video>
+            <div class="work-description">
+                <p style="white-space: pre-line">자연 현상인 번개를 관찰해 그 원리를 타이포그래피의 영역으로 불러옵니다. 번개는 방전 통로 줄기가 불규칙하게 갈라져 내려오다 여러 환경 조건에 의해 예측할 수 없는 경로로 빛줄기를 만듭니다. 이 원리에 영감을 받아 평소 판형을 정한 뒤 여백과 글을 구성하는 조판 관습을 뒤집어, 글자와 글줄이 생성되는 우연적 과정으로부터 판형을 결정해 봅니다.
+
+여러 갈래의 글줄이 번개 치는 인터랙티브 웹을 만들고, 웹을 경험하는 동안 우연에 의해 정해진 조건에 따라 책을 만들었습니다.</p>
+            </div>
+        </div>
+        <div class="work-gallery">
+            <img src="1.webp" alt="글자로 번개치기 — 앞표지" class="half-image" width="1080" height="1080" loading="lazy" decoding="async">
+            <img src="2.webp" alt="글자로 번개치기 — 병풍처럼 펼친 책의 구조" class="half-image" width="1135" height="1136" loading="lazy" decoding="async">
+            <img src="3.webp" alt="글자로 번개치기 — 번개 이미지와 들어가며" class="half-image" width="1600" height="1599" loading="lazy" decoding="async">
+            <img src="4.webp" alt="글자로 번개치기 — 번개의 갈래와 글의 여백 탐구" class="half-image" width="1600" height="1599" loading="lazy" decoding="async">
+            <img src="5.webp" alt="글자로 번개치기 — 번개의 진행 경로와 분기 순서 분석" class="half-image" width="1600" height="1599" loading="lazy" decoding="async">
+            <img src="6.webp" alt="글자로 번개치기 — 경로와 주변 조건에 관한 내지" class="half-image" width="1600" height="1599" loading="lazy" decoding="async">
+            <img src="7.webp" alt="글자로 번개치기 — 번개와 글줄의 생성 원리 비교 도판" class="half-image" width="1600" height="1599" loading="lazy" decoding="async">
+            <img src="8.webp" alt="글자로 번개치기 — 인터랙티브 웹 프로토타입 설명" class="half-image" width="1600" height="1599" loading="lazy" decoding="async">
+            <img src="9.webp" alt="글자로 번개치기 — 생성된 판면과 책의 판형 설계" class="half-image" width="1600" height="1599" loading="lazy" decoding="async">
+            <img src="10.webp" alt="글자로 번개치기 — 번개처럼 갈라지는 글줄 인쇄" class="half-image" width="1600" height="1599" loading="lazy" decoding="async">
+            <img src="11.webp" alt="글자로 번개치기 — 영문 요약" class="half-image" width="1600" height="1599" loading="lazy" decoding="async">
+            <img src="12.webp" alt="글자로 번개치기 — QR 코드와 번개가 담긴 뒤표지" class="half-image" width="1080" height="1080" loading="lazy" decoding="async">
+        </div>
+    </main>
+    <footer class="site-footer">© Han Joonseok. All rights reserved.</footer>
+
+
+    <script src="../../language.js?v=20261229-3"></script>
+    <script>
+        const processVideo = document.querySelector('video');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        function syncMotion() {
+            processVideo.autoplay = !reducedMotion.matches;
+            if (reducedMotion.matches) processVideo.pause();
+        }
+        syncMotion();
+        reducedMotion.addEventListener('change', syncMotion);
+        const videoObserver = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) processVideo.pause();
+                else if (!reducedMotion.matches) processVideo.play().catch(() => {});
+            }
+        }, { threshold: 0.25 });
+        videoObserver.observe(processVideo);
+    </script>
+</body>
+</html>
+
