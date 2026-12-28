@@ -30,6 +30,7 @@
   }));
 
   const details = {
+    "/work-detail/hausvaters/34.html": {"title": "Die Sorge des Hausvaters", "body": "This book was designed by Han Joonseok using a typeface drawn by Na Junheum. Franz Kafka’s short story Die Sorge des Hausvaters features Odradek, an enigmatic being resembling a spool of thread. Odradek looks like an object that once served a purpose, yet no one can tell what it was made for.\n\nNa Junheum drew the Odradek typeface from components such as bolts and nuts. He removed these functional parts from their original uses and rearranged them according to an unlikely logic to create an alphabet.\n\nHan Joonseok used this typeface to design the original German text of Die Sorge des Hausvaters. Its sentences are filled with unfamiliar letterforms—decipher them if you can."},
     "/work-detail/100/16.html": {
       title: "All Kinds of White Paper",
       body: `This project surveys 419 sheets of white paper distributed in Korea by arranging them according to a deliberately unlikely system. I repeatedly classified samples collected from six domestic paper companies: Doosung, Samwon, Seokyung, Hansol, Moorim, and Hankuk. I first separated the papers officially designated as white from everything else, only to find that some papers in the “other” category were whiter than those labelled “white.” Classification by name had become meaningless.\n\nAfter removing the labels, I sorted the sheets by name, thickness, texture, and colour, arranging them along a spectrum from closest to farthest from white. Yet this method left certain papers ambiguous or excluded, even though they too were white paper. I eventually arrived at a simple conclusion: perfect white does not exist, so every one of these sheets can be called white.\n\nTo expose the arbitrariness of classification, I arranged the collected papers alphabetically by their Korean names and mounted them on black paper. None is superior to another; each exists differently, carrying its own material qualities without rank or hierarchy.`
@@ -101,6 +102,7 @@
   };
 
   const workMetadata = {
+    "/work-detail/hausvaters/34.html": { format: ["publication", "typography"], approach: ["logic"], year: ["2026"] },
     "/work-detail/kki/33.html": { format: ["publication", "typography"], approach: ["logic"], year: ["2026"] },
     "/work-detail/queer/32.html": { format: ["publication"], approach: ["logic"], year: ["2026"] },
     "/work-detail/Thunersee/31.html": { format: ["publication"], approach: ["logic"], year: ["2026"] },
@@ -483,3 +485,4 @@
     window.addEventListener("resize", mountWorkMasonry);
   });
 })();
+
