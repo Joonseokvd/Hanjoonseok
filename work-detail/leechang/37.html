@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>leechang.net — Han Joonseok</title>
+    <link rel="stylesheet" href="../../styles.css?v=20260820-6">
+    <link rel="icon" href="../../icon.ico" type="image/x-icon">
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="../../work.html">Han Joonseok</a></li>
+            <li><a href="../../about.html">About</a></li>
+            <li><a href="../../cv.html">CV</a></li>
+            <li><a href="https://www.instagram.com/han_joonseok/?hl=ko" target="_blank" rel="noopener">SNS</a></li>
+            <li><a href="mailto:joonseokvd@gmail.com">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <main class="work-detail">
+
+        <h1 class="work-title">leechang.net</h1>
+        <div class="work-header">
+            <img src="1.webp" alt="leechang.net — 그림들이 겹쳐지는 데스크톱 첫 화면" class="main-image" width="1600" height="1600" decoding="async" fetchpriority="high">
+            <div class="work-description">
+                <p style="white-space: pre-line">이창 작가의 웹을 디자인했습니다. 이창 Lee Chang은 부산에서 태어나 독일과 한국을 오가는 회화 작가입니다. 그는 십수개의 캔버스를 늘어놓고, 위치를 바꿔가며 동시에 조금씩 그려나갑니다. 작업실에 처음 방문했던 날, 발 디딜틈 없는 와중에, 저는 마치 군체 식물이 자라나는 듯한 그림들의 광경을 보았습니다. 시선이 가는대로 주변에 있는 캔버스들이 그 그림의 배경이 되어주었습니다. 그 장면의 생동감을 웹에 옮겨봅니다.</p>
+                <a href="https://leechang.net" target="_blank" rel="noopener" style="display: inline-block; margin-top: 18px">leechang.net</a>
+            </div>
+        </div>
+        <div class="work-gallery">
+            <video class="half-image" width="1280" height="1280" controls autoplay muted loop playsinline preload="none" poster="desktop-poster.webp" aria-label="leechang.net — 데스크톱 웹 실행 영상" >
+                <source src="desktop.mp4" type="video/mp4">
+                <a href="desktop.mp4">leechang.net — 데스크톱 웹 실행 영상</a>
+            </video>
+            <video class="half-image" width="1280" height="1280" controls autoplay muted loop playsinline preload="none" poster="mobile-poster.webp" aria-label="leechang.net — 모바일 웹 실행 영상" >
+                <source src="mobile.mp4" type="video/mp4">
+                <a href="mobile.mp4">leechang.net — 모바일 웹 실행 영상</a>
+            </video>
+            <img src="2.webp" alt="leechang.net — 배경 위에 나타나는 가로 그림" class="half-image" width="1600" height="1600" loading="lazy" decoding="async">
+            <img src="3.webp" alt="leechang.net — 배경 위에 나타나는 세로 그림" class="half-image" width="1600" height="1600" loading="lazy" decoding="async">
+            <img src="4.webp" alt="leechang.net — 작가 소개와 작품 필터" class="half-image" width="1600" height="1600" loading="lazy" decoding="async">
+            <img src="5.webp" alt="leechang.net — 선반에 배열된 작품 목록" class="half-image" width="1600" height="1600" loading="lazy" decoding="async">
+            <img src="6.webp" alt="leechang.net — 작품 확대 화면" class="half-image" width="1600" height="1600" loading="lazy" decoding="async">
+            <img src="7.webp" alt="leechang.net — 모바일 첫 화면" class="half-image" width="1600" height="1600" loading="lazy" decoding="async">
+            <img src="8.webp" alt="leechang.net — 모바일 소개와 작품 목록" class="half-image" width="1600" height="1600" loading="lazy" decoding="async">
+            <img src="9.webp" alt="leechang.net — 모바일 작품 상세 화면" class="half-image" width="1600" height="1600" loading="lazy" decoding="async">
+            <video class="half-image" width="1280" height="984" controls autoplay muted loop playsinline preload="none" poster="process-poster.webp" aria-label="leechang.net — 데스크톱과 모바일 기기 목업 영상" style="grid-column: 1 / -1; max-height: 75svh; object-fit: contain; background: #000">
+                <source src="process.mp4" type="video/mp4">
+                <a href="process.mp4">leechang.net — 데스크톱과 모바일 기기 목업 영상</a>
+            </video>
+        </div>
+    </main>
+    <footer class="site-footer">© Han Joonseok. All rights reserved.</footer>
+
+
+    <script src="../../language.js?v=20261229-4"></script>
+    <script>
+        const videos = document.querySelectorAll('video');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        function syncMotion() {
+            for (const video of videos) {
+                video.autoplay = !reducedMotion.matches;
+                if (reducedMotion.matches) video.pause();
+            }
+        }
+        syncMotion();
+        reducedMotion.addEventListener('change', syncMotion);
+        const videoObserver = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) entry.target.pause();
+                else if (!reducedMotion.matches) entry.target.play().catch(() => {});
+            }
+        }, { threshold: 0.25 });
+        videos.forEach(video => videoObserver.observe(video));
+    </script>
+</body>
+</html>
+
