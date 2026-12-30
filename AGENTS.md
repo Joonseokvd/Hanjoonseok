@@ -5,16 +5,19 @@ Preserve the existing layout, project filters, and Korean/English switching when
 
 ## Images
 
-- All newly added website images must be WebP and compressed for web delivery.
-- Use `python3 scripts/optimize-images.py INPUT... --output OUTPUT_DIRECTORY` before uploading images. Requires Pillow.
-- Keep original photos untouched. Preserve aspect ratio, orientation, and colors; do not crop or retouch unless requested.
-- Default full images: longest edge at most 1600 px, WebP quality 82 (reduce only when needed to stay within 350 KiB). Thumbnails: longest edge 800 px, quality 80, at most 120 KiB.
-- Arrange book photography from front cover to interior spreads to details.
-- Include correct intrinsic dimensions, descriptive alt text, and lazy loading for below-the-fold images.
-- Add English descriptions and workMetadata entries so new projects appear in filters and language switching.
+- Prioritize the user's supplied image quality. Do not enforce fixed per-image byte caps or repeatedly lower quality to hit a size target.
+- Full-size supplied WebP images must be copied byte-for-byte from the original upload; preserve resolution, color, gradients, and lettering. Never upscale or enhance them synthetically.
+- Use `python3 scripts/optimize-images.py INPUT... --output OUTPUT_DIRECTORY` for full-size assets. With no resizing, WebP inputs are preserved exactly. Other inputs are converted to lossless WebP.
+- Generate resized responsive WebP variants from the original with `--max-edge 960`, and thumbnails with `--thumbnail` (800 px maximum). Resized derivatives use lossless WebP to avoid additional compression artifacts.
+- Include a responsive derivative only when it saves meaningful bytes versus the full-size original. Serve `srcset` and accurate `sizes`; use full-size sources for high-density displays.
+- Use lazy loading below the fold and eager loading only for the first visible image. Keep filenames versioned so quality changes do not reuse cached compressed images.
+- Keep original uploads untouched. Preserve aspect ratio, orientation and color profiles; do not crop or retouch unless requested.
+- Arrange book photography from front cover to interior spreads to details. Include intrinsic dimensions and descriptive alt text.
+- Preserve project order, category filters, Korean/English switching and English descriptions when editing work.
 
 ## Videos
 
 - Optimize uploaded videos for web playback before publishing. Prefer H.264 MP4 with `yuv420p` and `+faststart` for short photographic or process animations; select GIF only when it is suitable for the content and file size.
 - Preserve the source duration and aspect ratio. Use a WebP poster, intrinsic dimensions, inline playback and native controls. Short silent process loops may autoplay muted; pause them outside the viewport and respect reduced-motion preferences.
 - Keep original uploads untouched. Never add music unless requested.
+
