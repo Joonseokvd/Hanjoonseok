@@ -108,7 +108,7 @@
     "/work-detail/leechang/37.html": { format: ["digital"], approach: ["logic"], year: ["2026"] },
     "/work-detail/lightning/36.html": { format: ["publication", "typography", "digital"], approach: ["logic"], year: ["2026"] },
     "/work-detail/ilik/35.html": { format: ["publication", "typography"], approach: ["logic"], year: ["2026"] },
-    "/work-detail/hausvaters/34.html": { format: ["publication", "typography"], approach: ["logic"], year: ["2026"] },
+    "/work-detail/hausvaters/34.html": { format: ["publication", "typography"], approach: ["fun"], year: ["2026"] },
     "/work-detail/kki/33.html": { format: ["publication", "typography"], approach: ["logic"], year: ["2026"] },
     "/work-detail/queer/32.html": { format: ["publication"], approach: ["logic"], year: ["2026"] },
     "/work-detail/Thunersee/31.html": { format: ["publication"], approach: ["logic"], year: ["2026"] },
