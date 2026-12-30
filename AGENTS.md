@@ -3,6 +3,13 @@
 The live website is maintained in Joonseokvd/Hanjoonseok, main branch.
 Preserve the existing layout, project filters, and Korean/English switching when adding work.
 
+## Main page URL
+
+- `index.html` is the authoritative work index, served at `https://hanjoonseok.com/`.
+- All home navigation and category links must point to `/`, preserving filter query strings.
+- `work.html` is a compatibility redirect to `/`, retaining both query strings and URL fragments. Do not put the work grid back there.
+- When adding or reordering projects, edit `index.html`.
+
 ## Images
 
 - Prioritize the user's supplied image quality. Do not enforce fixed per-image byte caps or repeatedly lower quality to hit a size target.

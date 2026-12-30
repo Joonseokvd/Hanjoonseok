@@ -181,7 +181,7 @@
             ? "about"
             : href.endsWith("cv.html")
               ? "cv"
-              : href.endsWith("work.html")
+              : href === "/" || href.endsWith("work.html")
                 ? "work"
                 : null;
       if (key) link.textContent = labels[key][lang];
@@ -442,7 +442,7 @@
     Object.entries(metadata).forEach(([group, values]) => {
       values.forEach(value => {
         const link = document.createElement("a");
-        link.href = `../../work.html?${group}=${encodeURIComponent(value)}`;
+        link.href = `/?${group}=${encodeURIComponent(value)}`;
         link.dataset.filterGroup = group;
         link.dataset.filterValue = value;
         link.textContent = taxonomyText(taxonomy[group].options[value], "en");
